@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window Playing · Vol. V — Clockwork Works!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102327;color:#f9eed8;font:15px system-ui,sans-serif;overflow:hidden;--gold:#ffcb78;--line:#efd9ad42}
+main{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 59% 44%,#446465,#1b363c 46%,#0d1c21 88%)}
+header,footer,nav,.row{display:flex;align-items:center;gap:9px}header,footer{padding:14px 3vw;z-index:2;background:#101d20db}
+header{border-bottom:1px solid var(--line)}strong{font:normal clamp(19px,2vw,30px) Georgia;letter-spacing:-.04em;margin-right:auto}
+small,#edition{font:bold 11px monospace;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+button{border:1px solid var(--line);border-radius:7px;color:inherit;background:#112329a6;cursor:pointer;padding:11px 15px;font:600 13px system-ui;touch-action:manipulation}
+button:hover,button:focus-visible,button.on{color:var(--gold);border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}
+#stage{position:relative;flex:1;min-height:0}canvas{display:block;touch-action:none;cursor:grab;position:absolute;inset:0}canvas:active{cursor:grabbing}
+aside{position:absolute;left:4%;top:45%;transform:translateY(-50%);pointer-events:none;text-shadow:0 2px 15px #0006}
+h1{font:normal clamp(42px,6.8vw,110px)/1 Georgia;margin:12px 0 16px;letter-spacing:-.06em}
+#finish{font:italic 18px Georgia;color:#f8e4be;margin-bottom:28px}#help{position:absolute;bottom:12px;right:3%;color:#fff9e2;font-size:12px;text-shadow:0 1px 4px black;pointer-events:none}
+nav{position:absolute;right:3%;top:16px;flex-direction:column;align-items:stretch}
+footer{border-top:1px solid var(--line);flex-wrap:wrap;justify-content:space-between;background:#101c20}
+#shelf button{padding:5px 11px;font:14px Georgia;display:flex;align-items:center;gap:6px}
+img{width:43px;height:48px;object-fit:contain}#wind{touch-action:none;user-select:none;-webkit-user-select:none}
+#wind,#go{font-size:15px;padding:14px 22px}#go{color:#162629;background:var(--gold)}
+#meter{width:145px;display:grid;gap:8px}#bar{height:8px;background:#ffffff29;mask:repeating-linear-gradient(90deg,#000 0 5%,transparent 5% 6.25%)}#fill{height:100%;background:var(--gold)}
+#bench{gap:16px}#edition{display:block}body.wide aside,body.wide #help{display:none}
+@media(max-width:1150px){footer{justify-content:center;flex-direction:column;padding:9px}#shelf button{padding:3px 10px}img{height:33px;width:32px}}
+@media(max-width:760px),(max-height:540px){
+header{padding:7px 9px;gap:5px}button{padding:8px;font-size:12px}strong small,#finish,#help{display:none}aside{top:12px;left:14px;transform:none}h1{font-size:31px;margin:3px 0}#edition,small{font-size:9px}nav{top:auto;bottom:4px;left:0;flex-direction:row;right:0;justify-content:center;gap:5px}
+#shelf{gap:4px}#shelf button{padding:3px 6px;flex-direction:column;font-size:12px;gap:0;min-width:16vw}#wind,#go{padding:11px;font-size:13px}#bench{gap:8px}#meter{width:104px}footer{padding:5px;gap:6px}}
+@media(max-height:540px){footer{flex-direction:row}#shelf button{min-width:0}img{display:none}nav{left:auto;right:8px;flex-direction:column;bottom:10px}}
+</style>
+<main><header><strong id="title"></strong><button id="parade"></button><button id="light"></button><button id="audio"></button><button id="lang"></button></header>
+<div id="stage"><aside><small id="edition"></small><h1 id="name"></h1><div id="finish"></div></aside>
+<nav><button id="rear"></button><button id="spin"></button><button id="home"></button><button id="photo"></button></nav>
+<div id="help"></div></div>
+<footer><div class="row" id="shelf"></div><div class="row" id="bench"><div id="meter"><small id="charge"></small><div id="bar"><div id="fill"></div></div></div><button id="wind"></button><button id="go"></button></div></footer></main>
+<script src="three.min.js"></script><script src="robots.js"></script><script src="studio.js"></script></html>
